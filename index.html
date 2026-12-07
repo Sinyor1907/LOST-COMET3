@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CYDESART — LOST COMETS | Official Studio</title>
+  <style>
+    :root {
+      --bg: #040610;
+      --surface: rgba(13, 18, 38, 0.78);
+      --surface-solid: #0d1226;
+      --cyan: #00f0ff;
+      --purple: #a855f7;
+      --pink: #ec4899;
+      --gold: #fbbf24;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    /* Animated Starfield Canvas */
+    #bg-stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    /* Ambient Glow Blobs */
+    .glow-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      z-index: -1;
+      opacity: 0.35;
+      pointer-events: none;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 420px;
+      height: 420px;
+      background: var(--purple);
+      top: -100px;
+      left: -100px;
+    }
+
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      background: var(--cyan);
+      bottom: 10%;
+      right: -120px;
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      width: 300px;
+      height: 300px;
+      background: var(--pink);
+      top: 45%;
+      left: 35%;
+      opacity: 0.18;
+      animation-delay: -2s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(45px, 35px) scale(1.15); }
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(4, 6, 16, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 1.45rem;
+      font-weight: 900;
+      letter-spacing: 2.5px;
+      background: linear-gradient(90deg, var(--cyan), var(--purple), var(--pink));
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shineGradient 4s linear infinite;
+    }
+
+    @keyframes shineGradient {
+      to { background-position: 200% center; }
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: 0.25s;
+      position: relative;
+    }
+
+    nav a:hover {
+      color: var(--cyan);
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--pink));
+      transition: 0.25s;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .lang-switch {
+      display: flex;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      color: #030712;
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.4);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 85px 6% 65px;
+      text-align: center;
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      color: var(--cyan);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+      animation: pulseGlow 2.5s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 10px rgba(0, 240, 255, 0.2); }
+      50% { box-shadow: 0 0 22px rgba(0, 240, 255, 0.55); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 6.5vw, 4.5rem);
+      font-weight: 900;
+      letter-spacing: 2px;
+      line-height: 1.1;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #ffffff 30%, var(--cyan) 70%, var(--purple) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-motto {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--pink);
+      margin-bottom: 18px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-desc {
+      max-width: 720px;
+      margin: 0 auto 30px;
+      color: var(--muted);
+      font-size: 1.06rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 13px 28px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.96rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: 0.25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-neon {
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      color: #030712;
+      box-shadow: 0 6px 24px rgba(0, 240, 255, 0.3);
+    }
+
+    .btn-neon:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 10px 30px rgba(168, 85, 247, 0.5);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-glass:hover {
+      border-color: var(--cyan);
+      background: rgba(0, 240, 255, 0.1);
+      transform: translateY(-3px);
+    }
+
+    /* Sections */
+    section {
+      padding: 65px 6%;
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+
+    .sec-head {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .sec-head p {
+      color: var(--cyan);
+      font-weight: 600;
+      font-size: 1.02rem;
+    }
+
+    /* Pop-in Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px) scale(0.96);
+      transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible,
+    .reveal-left.visible,
+    .reveal-right.visible {
+      opacity: 1;
+      transform: translate(0, 0) scale(1);
+    }
+
+    /* Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+    }
+
+    .glass-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      backdrop-filter: blur(12px);
+      transition: 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--cyan), var(--purple), var(--pink));
+      opacity: 0;
+      transition: 0.3s;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0, 240, 255, 0.45);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+    }
+
+    .glass-card:hover::before {
+      opacity: 1;
+    }
+
+    .card-icon {
+      font-size: 1.9rem;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .glass-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .glass-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* MINI GAME BOX */
+    .minigame-wrap {
+      background: linear-gradient(160deg, rgba(16, 23, 52, 0.9), rgba(8, 11, 26, 0.95));
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 0 40px rgba(0, 240, 255, 0.12);
+      text-align: center;
+    }
+
+    .hud-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 480px;
+      margin: 0 auto 14px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .hud-score { color: var(--cyan); }
+    .hud-best { color: var(--gold); }
+
+    .canvas-container {
+      position: relative;
+      max-width: 480px;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(168, 85, 247, 0.5);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
+    }
+
+    #gameCanvas {
+      display: block;
+      width: 100%;
+      height: 360px;
+      background: radial-gradient(circle at center, #0e1633 0%, #03050c 100%);
+      touch-action: none;
+    }
+
+    .game-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(4, 6, 16, 0.78);
+      backdrop-filter: blur(5px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .game-overlay h4 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+      color: var(--cyan);
+    }
+
+    .game-overlay p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+      max-width: 320px;
+    }
+
+    .touch-controls {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .ctrl-btn {
+      width: 72px;
+      height: 46px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 1.25rem;
+      font-weight: 900;
+      cursor: pointer;
+      user-select: none;
+      transition: 0.15s;
+    }
+
+    .ctrl-btn:active {
+      background: var(--cyan);
+      color: #030712;
+      transform: scale(0.95);
+    }
+
+    /* Features Pills Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .feat-tag {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 13px 16px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: 0.25s;
+    }
+
+    .feat-tag:hover {
+      border-color: var(--pink);
+      background: rgba(236, 72, 153, 0.1);
+      transform: translateX(5px);
+    }
+
+    .feat-tag span {
+      font-size: 1.15rem;
+    }
+
+    /* Status & Info List */
+    .dev-badge {
+      display: inline-block;
+      background: rgba(251, 191, 36, 0.15);
+      color: var(--gold);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .spec-list {
+      list-style: none;
+      margin-top: 8px;
+    }
+
+    .spec-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .spec-list li:last-child {
+      border-bottom: none;
+    }
+
+    .spec-list strong {
+      color: #fff;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 6%;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer b {
+      color: var(--cyan);
+    }
+
+    @media (max-width: 760px) {
+      nav { display: none; }
+      .hero { padding: 60px 5% 45px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BACKGROUND STARS & ORBS -->
+  <canvas id="bg-stars"></canvas>
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+  <div class="glow-orb orb-3"></div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">CYDESART</div>
+    <nav>
+      <a href="#about" id="nav-about">Haqqımızda</a>
+      <a href="#game" id="nav-game">LOST COMETS</a>
+      <a href="#minigame" id="nav-play">Mini Oyun</a>
+      <a href="#status" id="nav-dev">İnkişaf</a>
+    </nav>
+    <div class="lang-switch">
+      <button class="lang-btn active" onclick="setLang('az', this)">AZ</button>
+      <button class="lang-btn" onclick="setLang('en', this)">EN</button>
+      <button class="lang-btn" onclick="setLang('de', this)">DE</button>
+      <button class="lang-btn" onclick="setLang('tr', this)">TR</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero reveal">
+    <div class="pill-badge" id="t-badge">🚀 MÜSTƏQİL OYUN STUDİYASI · EST. 2026</div>
+    <h1>BEYOND THE GAME.</h1>
+    <div class="hero-motto" id="t-motto">Where Code Meets Art.</div>
+    <p class="hero-desc" id="t-hero-desc">
+      2026-cı ildə Azərbaycanda yaradılmış müstəqil oyun studiyası. Yaradıcılıq, texnologiya və sənəti birləşdirərək təxəyyülü interaktiv dünyalara çeviririk.
+    </p>
+    <div class="hero-actions">
+      <a href="#minigame" class="btn btn-neon" id="t-btn-play">🎮 Web Mini-Oyunu Oyna</a>
+      <a href="#game" class="btn btn-glass" id="t-btn-explore">☄️ LOST COMETS-i Kəşf Et</a>
+    </div>
+  </div>
+
+  <!-- STUDIO ABOUT -->
+  <section id="about">
+    <div class="sec-head reveal">
+      <h2 id="t-about-title">CYDESART Studiyası</h2>
+      <p id="t-about-sub">Sa1 və Sinyor tərəfindən 2026-cı ildə təsis edilib</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="glass-card reveal-left">
+        <span class="card-icon">🌌</span>
+        <h3 id="t-c1-h">Biz Kimik?</h3>
+        <p id="t-c1-p">CYDESART 2026-cı ildə Sa1 və Sinyor tərəfindən Azərbaycanda qurulmuş müstəqil oyun studiyasıdır. Oyun, innovasiya və yaradıcı dizayn bizi birləşdirir.</p>
+      </div>
+      <div class="glass-card reveal">
+        <span class="card-icon">🎯</span>
+        <h3 id="t-c2-h">Missiyamız</h3>
+        <p id="t-c2-p">Maraq oyadan, oyunçulara meydan oxuyan və təxəyyülü unudulmaz interaktiv təcrübəyə çevirən orijinal dünyalar yaratmaqdır.</p>
+      </div>
+      <div class="glass-card reveal-right">
+        <span class="card-icon">✨</span>
+        <h3 id="t-c3-h">Vizyonumuz</h3>
+        <p id="t-c3-p">Oyunlar sadəcə əyləncə deyil — emosiya və texnologiyanın görüşüdür. İlk böyük addımımız mobil oyunumuz LOST COMETS-dir.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MINI GAME SECTION -->
+  <section id="minigame">
+    <div class="sec-head reveal">
+      <h2 id="t-mg-title">LOST COMETS: Orbit Mini-Play</h2>
+      <p id="t-mg-sub">Oyunun kiçik veb versiyasını elə burada sına!</p>
+    </div>
+
+    <div class="minigame-wrap reveal">
+      <div class="hud-bar">
+        <span class="hud-score"><span id="t-score-lbl">Xal</span>: <b id="scoreVal">0</b></span>
+        <span class="hud-best"><span id="t-best-lbl">Rekord</span>: <b id="bestVal">0</b></span>
+      </div>
+
+      <div class="canvas-container">
+        <canvas id="gameCanvas" width="480" height="360"></canvas>
+        <div class="game-overlay" id="gameOverlay">
+          <h4 id="t-ov-title">Orbitə Hazırsan?</h4>
+          <p id="t-ov-desc">Kometlərdən yayın, qızıl ulduzları topla! (A / D və ya ox düymələri)</p>
+          <button class="btn btn-neon" onclick="startMiniGame()" id="t-ov-btn">🚀 Oyuna Başla</button>
+        </div>
+      </div>
+
+      <div class="touch-controls">
+        <button class="ctrl-btn" id="btnLeft">◀</button>
+        <button class="ctrl-btn" id="btnRight">▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAME SHOWCASE -->
+  <section id="game">
+    <div class="sec-head reveal">
+      <h2>LOST COMETS</h2>
+      <p id="t-game-tag">Survive the Orbit. Discover the Unknown.</p>
+    </div>
+
+    <div class="glass-card reveal" style="margin-bottom: 28px;">
+      <p id="t-game-p1" style="color: #e2e8f0; font-size: 1.04rem; margin-bottom: 12px;">
+        <strong>LOST COMETS</strong> CYDESART tərəfindən hazırlanmış kosmos temalı arkada sağqalma oyunudur. Təhlükəli kosmik mühitlərdə manevr edin, asteroidlərdən yayının, düşmən gəmiləri ilə döyüşün və kainatın sirlərini açın.
+      </p>
+      <p id="t-game-p2" style="color: var(--muted); font-size: 0.98rem;">
+        Sikkələr toplayın, unikal kosmik gəmilərin və planetlərin kilidini açın, nadir kosmik obyektlər tapın. Hər orbit yeni sınaq, hər kəşf naməluma doğru yeni addımdır!
+      </p>
+    </div>
+
+    <div class="features-grid reveal" id="featuresGrid"></div>
+  </section>
+
+  <!-- DEVELOPMENT STATUS -->
+  <section id="status">
+    <div class="grid-2">
+      <div class="glass-card reveal-left">
+        <span class="dev-badge" id="t-dev-badge">🛠️ Android Test Mərhələsi</span>
+        <h3 id="t-dev-h">Hazırda İnkişaf Mərhələsindədir</h3>
+        <p id="t-dev-p1" style="margin-bottom: 12px;">
+          LOST COMETS uğurla Android test mərhələsinə daxil olub. Hazırda performansı, oyun balansını, səs keyfiyyətini və oyunçu təcrübəsini aktiv şəkildə təkmilləşdiririk.
+        </p>
+        <p id="t-dev-p2">Gələcək yeniləmələr üçün daha çox funksiya və məzmun planlaşdırılır.</p>
+      </div>
+
+      <div class="glass-card reveal-right">
+        <h3 id="t-info-h">Oyun Məlumatları</h3>
+        <ul class="spec-list">
+          <li><span id="t-k1">Platforma</span><strong>Android</strong></li>
+          <li><span id="t-k2">Tərtibatçı</span><strong>CYDESART</strong></li>
+          <li><span id="t-k3">Təsisçilər</span><strong>Sa1 &amp; Sinyor</strong></li>
+          <li><span id="t-k4">Ölkə</span><strong id="t-v4">Azərbaycan</strong></li>
+          <li><span id="t-k5">Çıxış Tarixi</span><strong id="t-v5">Tezliklə Elan Ediləcək</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 <b>CYDESART</b> — Beyond the Game. Where Code Meets Art.</p>
+  </footer>
+
+  <script>
+    /* ================= 1. ANIMATED STARFIELD ================= */
+    const bgCanvas = document.getElementById('bg-stars');
+    const bgCtx = bgCanvas.getContext('2d');
+    let stars = [];
+
+    function resizeBg() {
+      bgCanvas.width = window.innerWidth;
+      bgCanvas.height = window.innerHeight;
+      stars = Array.from({ length: 110 }, () => ({
+        x: Math.random() * bgCanvas.width,
+        y: Math.random() * bgCanvas.height,
+        r: Math.random() * 1.8 + 0.4,
+        speed: Math.random() * 0.45 + 0.15,
+        alpha: Math.random() * 0.8 + 0.2
+      }));
+    }
+    window.addEventListener('resize', resizeBg);
+    resizeBg();
+
+    function drawBg() {
+      bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+      for (const s of stars) {
+        s.y += s.speed;
+        if (s.y > bgCanvas.height) {
+          s.y = 0;
+          s.x = Math.random() * bgCanvas.width;
+        }
+        bgCtx.beginPath();
+        bgCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        bgCtx.fillStyle = `rgba(255, 255, 255, ${s.alpha})`;
+        bgCtx.fill();
+      }
+      requestAnimationFrame(drawBg);
+    }
+    drawBg();
+
+    /* ================= 2. SCROLL POP-IN ANIMATIONS ================= */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+    /* ================= 3. MINI GAME LOGIC ================= */
+    const gCanvas = document.getElementById('gameCanvas');
+    const gCtx = gCanvas.getContext('2d');
+    const overlay = document.getElementById('gameOverlay');
+    const scoreEl = document.getElementById('scoreVal');
+    const bestEl = document.getElementById('bestVal');
+
+    let bestScore = Number(localStorage.getItem('lc_best') || 0);
+    bestEl.textContent = bestScore;
+
+    let playing = false;
+    let score = 0;
+    let ship = { x: 240, y: 310, r: 16, speed: 6 };
+    let obstacles = [];
+    let coins = [];
+    let particles = [];
+    let keys = { left: false, right: false };
+    let frameCount = 0;
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') keys.left = true;
+      if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'd') keys.right = true;
+    });
+    window.addEventListener('keyup', (e) => {
+      if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') keys.left = false;
+      if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'd') keys.right = false;
+    });
+
+    const btnL = document.getElementById('btnLeft');
+    const btnR = document.getElementById('btnRight');
+    btnL.addEventListener('pointerdown', () => keys.left = true);
+    btnL.addEventListener('pointerup', () => keys.left = false);
+    btnL.addEventListener('pointerleave', () => keys.left = false);
+    btnR.addEventListener('pointerdown', () => keys.right = true);
+    btnR.addEventListener('pointerup', () => keys.right = false);
+    btnR.addEventListener('pointerleave', () => keys.right = false);
+
+    gCanvas.addEventListener('pointermove', (e) => {
+      if (!playing) return;
+      const rect = gCanvas.getBoundingClientRect();
+      const scaleX = gCanvas.width / rect.width;
+      ship.x = Math.max(20, Math.min(gCanvas.width - 20, (e.clientX - rect.left) * scaleX));
+    });
+
+    function startMiniGame() {
+      playing = true;
+      score = 0;
+      frameCount = 0;
+      ship.x = gCanvas.width / 2;
+      obstacles = [];
+      coins = [];
+      particles = [];
+      scoreEl.textContent = '0';
+      overlay.style.display = 'none';
+      requestAnimationFrame(gameLoop);
+    }
+
+    function gameOver() {
+      playing = false;
+      if (score > bestScore) {
+        bestScore = score;
+        localStorage.setItem('lc_best', bestScore);
+        bestEl.textContent = bestScore;
+      }
+      const t = i18n[currentLang];
+      document.getElementById('t-ov-title').textContent = t.gameOverTitle + ` (${score})`;
+      document.getElementById('t-ov-desc').textContent = t.ovDesc;
+      document.getElementById('t-ov-btn').textContent = t.retryBtn;
+      overlay.style.display = 'flex';
+    }
+
+    function spawnExplosion(x, y, color) {
+      for (let i = 0; i < 14; i++) {
+        particles.push({
+          x, y,
+          vx: (Math.random() - 0.5) * 6,
+          vy: (Math.random() - 0.5) * 6,
+          life: 25,
+          color
+        });
+      }
+    }
+
+    function gameLoop() {
+      if (!playing) return;
+      frameCount++;
+      gCtx.clearRect(0, 0, gCanvas.width, gCanvas.height);
+
+      // Move ship
+      if (keys.left) ship.x -= ship.speed;
+      if (keys.right) ship.x += ship.speed;
+      ship.x = Math.max(20, Math.min(gCanvas.width - 20, ship.x));
+
+      // Engine trail
+      particles.push({
+        x: ship.x + (Math.random() - 0.5) * 6,
+        y: ship.y + 14,
+        vx: 0,
+        vy: 2.5,
+        life: 14,
+        color: '#00f0ff'
+      });
+
+      // Spawn comets & coins
+      const spawnRate = Math.max(22, 46 - Math.floor(score / 8));
+      if (frameCount % spawnRate === 0) {
+        obstacles.push({
+          x: Math.random() * (gCanvas.width - 40) + 20,
+          y: -20,
+          r: Math.random() * 10 + 11,
+          speed: 3.2 + Math.min(4.5, score * 0.06)
+        });
+      }
+      if (frameCount % 55 === 0) {
+        coins.push({
+          x: Math.random() * (gCanvas.width - 40) + 20,
+          y: -15,
+          r: 8,
+          speed: 3
+        });
+      }
+
+      // Draw & update coins
+      for (let i = coins.length - 1; i >= 0; i--) {
+        const c = coins[i];
+        c.y += c.speed;
+        gCtx.beginPath();
+        gCtx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+        gCtx.fillStyle = '#fbbf24';
+        gCtx.shadowColor = '#fbbf24';
+        gCtx.shadowBlur = 12;
+        gCtx.fill();
+        gCtx.shadowBlur = 0;
+
+        if (Math.hypot(ship.x - c.x, ship.y - c.y) < ship.r + c.r) {
+          score += 5;
+          scoreEl.textContent = score;
+          spawnExplosion(c.x, c.y, '#fbbf24');
+          coins.splice(i, 1);
+          continue;
+        }
+        if (c.y > gCanvas.height + 20) coins.splice(i, 1);
+      }
+
+      // Draw & update comets
+      for (let i = obstacles.length - 1; i >= 0; i--) {
+        const o = obstacles[i];
+        o.y += o.speed;
+
+        // Comet tail
+        const grad = gCtx.createLinearGradient(o.x, o.y, o.x, o.y - o.r * 2.6);
+        grad.addColorStop(0, 'rgba(236, 72, 153, 0.85)');
+        grad.addColorStop(1, 'rgba(168, 85, 247, 0)');
+        gCtx.beginPath();
+        gCtx.moveTo(o.x - o.r * 0.8, o.y);
+        gCtx.lineTo(o.x, o.y - o.r * 2.6);
+        gCtx.lineTo(o.x + o.r * 0.8, o.y);
+        gCtx.fillStyle = grad;
+        gCtx.fill();
+
+        // Comet rock
+        gCtx.beginPath();
+        gCtx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+        gCtx.fillStyle = '#f43f5e';
+        gCtx.fill();
+
+        if (Math.hypot(ship.x - o.x, ship.y - o.y) < ship.r + o.r - 4) {
+          spawnExplosion(ship.x, ship.y, '#f43f5e');
+          gameOver();
+          return;
+        }
+        if (o.y > gCanvas.height + 30) {
+          score += 1;
+          scoreEl.textContent = score;
+          obstacles.splice(i, 1);
+        }
+      }
+
+      // Draw particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life--;
+        gCtx.fillStyle = p.color;
+        gCtx.globalAlpha = Math.max(0, p.life / 25);
+        gCtx.fillRect(p.x - 2, p.y - 2, 4, 4);
+        gCtx.globalAlpha = 1;
+        if (p.life <= 0) particles.splice(i, 1);
+      }
+
+      // Draw Spaceship
+      gCtx.save();
+      gCtx.translate(ship.x, ship.y);
+      gCtx.beginPath();
+      gCtx.moveTo(0, -18);
+      gCtx.lineTo(15, 14);
+      gCtx.lineTo(0, 8);
+      gCtx.lineTo(-15, 14);
+      gCtx.closePath();
+      gCtx.fillStyle = '#00f0ff';
+      gCtx.shadowColor = '#00f0ff';
+      gCtx.shadowBlur = 14;
+      gCtx.fill();
+      gCtx.restore();
+
+      requestAnimationFrame(gameLoop);
+    }
+
+    /* ================= 4. MULTI-LANGUAGE (AZ / EN / DE / TR) ================= */
+    let currentLang = 'az';
+
+    const i18n = {
+      az: {
+        navAbout: "Haqqımızda", navGame: "LOST COMETS", navPlay: "Mini Oyun", navDev: "İnkişaf",
+        badge: "🚀 MÜSTƏQİL OYUN STUDİYASI · EST. 2026",
+        motto: "Kodun Sənətlə Qovuşduğu Yer.",
+        heroDesc: "2026-cı ildə Azərbaycanda yaradılmış müstəqil oyun studiyası. Yaradıcılıq, texnologiya və sənəti birləşdirərək təxəyyülü interaktiv dünyalara çeviririk.",
+        btnPlay: "🎮 Web Mini-Oyunu Oyna",
+        btnExplore: "☄️ LOST COMETS-i Kəşf Et",
+        aboutTitle: "CYDESART Studiyası",
+        aboutSub: "Sa1 və Sinyor tərəfindən 2026-cı ildə təsis edilib",
+        c1h: "Biz Kimik?", c1p: "CYDESART 2026-cı ildə Sa1 və Sinyor tərəfindən Azərbaycanda qurulmuş müstəqil oyun studiyasıdır. Oyun, innovasiya və yaradıcı dizayn bizi birləşdirir.",
+        c2h: "Missiyamız", c2p: "Maraq oyadan, oyunçulara meydan oxuyan və təxəyyülü unudulmaz interaktiv təcrübəyə çevirən orijinal dünyalar yaratmaqdır.",
+        c3h: "Vizyonumuz", c3p: "Oyunlar sadəcə əyləncə deyil — emosiya və texnologiyanın görüşüdür. İlk böyük addımımız mobil oyunumuz LOST COMETS-dir.",
+        mgTitle: "LOST COMETS: Orbit Mini-Play",
+        mgSub: "Oyunun kiçik veb versiyasını elə burada sına!",
+        scoreLbl: "Xal", bestLbl: "Rekord",
+        ovTitle: "Orbitə Hazırsan?",
+        gameOverTitle: "Gəmi Vuruldu! Xalın",
+        ovDesc: "Kometlərdən yayın, qızıl ulduzları topla! (A / D və ya toxun)",
+        ovBtn: "🚀 Oyuna Başla",
+        retryBtn: "🔄 Yenidən Oyna",
+        gameTag: "Orbitdə Sağ Qal. Naməlumu Kəşf Et.",
+        gameP1: "<strong>LOST COMETS</strong> CYDESART tərəfindən hazırlanmış kosmos temalı arkada sağqalma oyunudur. Təhlükəli kosmik mühitlərdə manevr edin, asteroidlərdən yayının, düşmən gəmiləri ilə döyüşün və kainatın sirlərini açın.",
+        gameP2: "Sikkələr toplayın, unikal kosmik gəmilərin və planetlərin kilidini açın, nadir kosmik obyektlər tapın. Hər orbit yeni sınaq, hər kəşf naməluma doğru yeni addımdır!",
+        devBadge: "🛠️ Android Test Mərhələsi",
+        devH: "Hazırda İnkişaf Mərhələsindədir",
+        devP1: "LOST COMETS uğurla Android test mərhələsinə daxil olub. Hazırda performansı, oyun balansını, səs keyfiyyətini və oyunçu təcrübəsini aktiv şəkildə təkmilləşdiririk.",
+        devP2: "Gələcək yeniləmələr üçün daha çox funksiya və məzmun planlaşdırılır.",
+        infoH: "Oyun Məlumatları",
+        k1: "Platforma", k2: "Tərtibatçı", k3: "Təsisçilər", k4: "Ölkə", v4: "Azərbaycan", k5: "Çıxış Tarixi", v5: "Tezliklə Elan Ediləcək",
+        features: [
+          ["⚡", "Sürətli orbital sağqalma mexanikası"],
+          ["🚀", "Xüsusi bacarıqlı unikal kosmik gəmilər"],
+          ["🪐", "Fərdiləşdirilən planetlər və mühərrik izləri"],
+          ["🔫", "Lazer və raket döyüşləri"],
+          ["🛰️", "Peyk təmiri missiyaları"],
+          ["🛡️", "Kosmik stansiya müdafiəsi"],
+          ["👨‍🚀", "Astronavt xilasetmə missiyaları"],
+          ["👾", "Çətin boss döyüşləri"],
+          ["🌌", "20 toplanıla bilən kosmik kəşf"],
+          ["🏆", "Nailiyyətlər və irəliləyiş sistemi"],
+          ["📅", "Gündəlik və həftəlik tapşırıqlar"],
+          ["🎵", "Orijinal musiqi (soundtrack)"],
+          ["⚙️", "Tənzimlənən qrafika ayarları"],
+          ["📴", "Oflayn (internetsiz) oynama imkanı"]
+        ]
+      },
+      en: {
+        navAbout: "About", navGame: "LOST COMETS", navPlay: "Mini Game", navDev: "Development",
+        badge: "🚀 INDEPENDENT GAME STUDIO · EST. 2026",
+        motto: "Where Code Meets Art.",
+        heroDesc: "An independent game development studio founded in Azerbaijan in 2026. We combine creativity, technology, and art to turn imagination into interactive worlds.",
+        btnPlay: "🎮 Play Web Mini-Game",
+        btnExplore: "☄️ Explore LOST COMETS",
+        aboutTitle: "CYDESART Studio",
+        aboutSub: "Founded by Sa1 and Sinyor in 2026",
+        c1h: "Who We Are", c1p: "CYDESART is an independent game development studio founded by Sa1 and Sinyor in 2026 in Azerbaijan, driven by passion for gaming and innovation.",
+        c2h: "Our Mission", c2p: "To build original worlds that inspire curiosity, challenge players, and turn imagination into unforgettable interactive experiences.",
+        c3h: "Our Vision", c3p: "Games are more than entertainment — they connect emotion and technology. Our journey begins with our first mobile game, LOST COMETS.",
+        mgTitle: "LOST COMETS: Orbit Mini-Play",
+        mgSub: "Try a quick playable web teaser right here!",
+        scoreLbl: "Score", bestLbl: "Best",
+        ovTitle: "Ready for Orbit?",
+        gameOverTitle: "Ship Destroyed! Score",
+        ovDesc: "Dodge incoming comets and collect golden stars! (A / D or touch)",
+        ovBtn: "🚀 Launch Game",
+        retryBtn: "🔄 Play Again",
+        gameTag: "Survive the Orbit. Discover the Unknown.",
+        gameP1: "<strong>LOST COMETS</strong> is a space-themed arcade survival game developed by CYDESART. Navigate dangerous cosmic environments, dodge asteroids, battle enemy spacecraft, and uncover universe mysteries.",
+        gameP2: "Collect coins, unlock unique spaceships and planets, and discover rare cosmic objects. Every orbit brings a new challenge!",
+        devBadge: "🛠️ Android Testing Phase",
+        devH: "Currently in Development",
+        devP1: "LOST COMETS has successfully entered Android testing. We are actively improving performance, gameplay balance, audio quality, and player experience.",
+        devP2: "More features, content, and improvements are planned for future updates.",
+        infoH: "Game Info",
+        k1: "Platform", k2: "Developer", k3: "Founders", k4: "Origin", v4: "Azerbaijan", k5: "Release Date", v5: "To Be Announced",
+        features: [
+          ["⚡", "Fast-paced orbital survival gameplay"],
+          ["🚀", "Unique spaceships with special abilities"],
+          ["🪐", "Customizable planets and engine trails"],
+          ["🔫", "Laser and missile combat"],
+          ["🛰️", "Satellite repair missions"],
+          ["🛡️", "Space station defense"],
+          ["👨‍🚀", "Astronaut rescue missions"],
+          ["👾", "Challenging boss battles"],
+          ["🌌", "20 collectible cosmic discoveries"],
+          ["🏆", "Achievements and progression system"],
+          ["📅", "Daily and weekly challenges"],
+          ["🎵", "Original soundtrack"],
+          ["⚙️", "Adjustable graphics settings"],
+          ["📴", "Offline gameplay"]
+        ]
+      },
+      de: {
+        navAbout: "Über uns", navGame: "LOST COMETS", navPlay: "Mini-Spiel", navDev: "Entwicklung",
+        badge: "🚀 UNABHÄNGIGES SPIELESTUDIO · GEGR. 2026",
+        motto: "Wo Code auf Kunst trifft.",
+        heroDesc: "Ein unabhängiges Spieleentwicklungsstudio, das 2026 in Aserbaidschan gegründet wurde. Wir verbinden Kreativität, Technologie und Kunst zu interaktiven Welten.",
+        btnPlay: "🎮 Web Mini-Spiel starten",
+        btnExplore: "☄️ LOST COMETS entdecken",
+        aboutTitle: "CYDESART Studio",
+        aboutSub: "Gegründet von Sa1 und Sinyor im Jahr 2026",
+        c1h: "Wer wir sind", c1p: "CYDESART ist ein unabhängiges Spielestudio, gegründet 2026 von Sa1 und Sinyor in Aserbaidschan, angetrieben von Leidenschaft für Gaming und Innovation.",
+        c2h: "Unsere Mission", c2p: "Originelle Welten zu erschaffen, die Neugier wecken, Spieler herausfordern und Fantasie in interaktive Erlebnisse verwandeln.",
+        c3h: "Unsere Vision", c3p: "Spiele sind mehr als Unterhaltung – sie verbinden Emotionen und Technologie. Unsere Reise beginnt mit LOST COMETS.",
+        mgTitle: "LOST COMETS: Orbit Mini-Play",
+        mgSub: "Teste hier direkt eine kleine Web-Version!",
+        scoreLbl: "Punkte", bestLbl: "Rekord",
+        ovTitle: "Bereit für den Orbit?",
+        gameOverTitle: "Schiff zerstört! Punkte",
+        ovDesc: "Weiche Kometen aus und sammle goldene Sterne! (A / D oder Touch)",
+        ovBtn: "🚀 Spiel starten",
+        retryBtn: "🔄 Nochmal spielen",
+        gameTag: "Überlebe den Orbit. Entdecke das Unbekannte.",
+        gameP1: "<strong>LOST COMETS</strong> ist ein weltraumbasiertes Arcade-Survival-Spiel von CYDESART. Weiche Asteroiden aus, bekämpfe feindliche Raumschiffe und enthülle die Geheimnisse des Universums.",
+        gameP2: "Sammle Münzen, schalte einzigartige Raumschiffe und Planeten frei und entdecke seltene kosmische Objekte!",
+        devBadge: "🛠️ Android-Testphase",
+        devH: "Derzeit in Entwicklung",
+        devP1: "LOST COMETS befindet sich erfolgreich in der Android-Testphase. Wir verbessern aktiv Leistung, Spielbalance und Audioqualität.",
+        devP2: "Weitere Funktionen und Inhalte sind für zukünftige Updates geplant.",
+        infoH: "Spiel-Infos",
+        k1: "Plattform", k2: "Entwickler", k3: "Gründer", k4: "Herkunft", v4: "Aserbaidschan", k5: "Veröffentlichung", v5: "Wird bekannt gegeben",
+        features: [
+          ["⚡", "Rasantes orbitales Survival-Gameplay"],
+          ["🚀", "Einzigartige Raumschiffe mit Spezialfähigkeiten"],
+          ["🪐", "Anpassbare Planeten und Triebwerksspuren"],
+          ["🔫", "Laser- und Raketenkämpfe"],
+          ["🛰️", "Satelliten-Reparaturmissionen"],
+          ["🛡️", "Verteidigung von Raumstationen"],
+          ["👨‍🚀", "Astronauten-Rettungsmissionen"],
+          ["👾", "Herausfordernde Bosskämpfe"],
+          ["🌌", "20 sammelbare kosmische Entdeckungen"],
+          ["🏆", "Erfolge und Fortschrittssystem"],
+          ["📅", "Tägliche und wöchentliche Herausforderungen"],
+          ["🎵", "Originaler Soundtrack"],
+          ["⚙️", "Anpassbare Grafikeinstellungen"],
+          ["📴", "Offline spielbar"]
+        ]
+      },
+      tr: {
+        navAbout: "Hakkımızda", navGame: "LOST COMETS", navPlay: "Mini Oyun", navDev: "Geliştirme",
+        badge: "🚀 BAĞIMSIZ OYUN STÜDYOSU · KUR. 2026",
+        motto: "Kodun Sanatla Buluştuğu Yer.",
+        heroDesc: "2026 yılında Azerbaycan'da kurulan bağımsız oyun geliştirme stüdyosu. Yaratıcılık, teknoloji ve sanatı birleştirerek hayal gücünü etkileşimli dünyalara dönüştürüyoruz.",
+        btnPlay: "🎮 Web Mini-Oyunu Oyna",
+        btnExplore: "☄️ LOST COMETS'i Keşfet",
+        aboutTitle: "CYDESART Stüdyosu",
+        aboutSub: "Sa1 ve Sinyor tarafından 2026'da kuruldu",
+        c1h: "Biz Kimiz?", c1p: "CYDESART, 2026 yılında Sa1 ve Sinyor tarafından Azerbaycan'da kurulan bağımsız bir oyun stüdyosudur. Oyun ve inovasyon tutkumuzla ilerliyoruz.",
+        c2h: "Misyonumuz", c2p: "Merak uyandıran, oyuncuları zorlayan ve hayal gücünü unutulmaz etkileşimli deneyimlere dönüştüren özgün dünyalar kurmaktır.",
+        c3h: "Vizyonumuz", c3p: "Oyunlar eğlenceden fazlasıdır — duygu ve teknolojinin buluşmasıdır. Yolculuğumuz ilk mobil oyunumuz LOST COMETS ile başlıyor.",
+        mgTitle: "LOST COMETS: Orbit Mini-Play",
+        mgSub: "Oyunun küçük web sürümünü hemen burada dene!",
+        scoreLbl: "Skor", bestLbl: "Rekor",
+        ovTitle: "Yörüngeye Hazır mısın?",
+        gameOverTitle: "Gemi Vuruldu! Skorun",
+        ovDesc: "Kuyruklu yıldızlardan kaç, altın yıldızları topla! (A / D veya dokun)",
+        ovBtn: "🚀 Oyunu Başlat",
+        retryBtn: "🔄 Tekrar Oyna",
+        gameTag: "Yörüngede Hayatta Kal. Bilinmeyeni Keşfet.",
+        gameP1: "<strong>LOST COMETS</strong>, CYDESART tarafından geliştirilen uzay temalı bir arcade hayatta kalma oyunudur. Asteroitlerden kaçın, düşman gemileriyle savaşın ve evrenin gizemlerini çözün.",
+        gameP2: "Altın toplayın, benzersiz uzay gemileri ve gezegenlerin kilidini açın. Her yörünge yeni bir meydan okuma!",
+        devBadge: "🛠️ Android Test Aşaması",
+        devH: "Geliştirme Aşamasında",
+        devP1: "LOST COMETS, Android test aşamasına başarıyla giriş yaptı. Performansı, oynanış dengesini ve ses kalitesini aktif olarak geliştiriyoruz.",
+        devP2: "Gelecek güncellemeler için daha fazla özellik ve içerik planlanmaktadır.",
+        infoH: "Oyun Bilgileri",
+        k1: "Platform", k2: "Geliştirici", k3: "Kurucular", k4: "Ülke", v4: "Azerbaycan", k5: "Çıkış Tarihi", v5: "Yakında Duyurulacak",
+        features: [
+          ["⚡", "Hızlı tempolu yörünge hayatta kalma oynanışı"],
+          ["🚀", "Özel yeteneklere sahip benzersiz uzay gemileri"],
+          ["🪐", "Özelleştirilebilir gezegenler ve motor izleri"],
+          ["🔫", "Lazer ve füze çatışmaları"],
+          ["🛰️", "Uydu onarım görevleri"],
+          ["🛡️", "Uzay istasyonu savunması"],
+          ["👨‍🚀", "Astronot kurtarma görevleri"],
+          ["👾", "Zorlu boss savaşları"],
+          ["🌌", "20 toplanabilir kozmik keşif"],
+          ["🏆", "Başarımlar ve ilerleme sistemi"],
+          ["📅", "Günlük ve haftalık görevler"],
+          ["🎵", "Özgün oyun müzikleri"],
+          ["⚙️", "Ayarlanabilir grafik seçenekleri"],
+          ["📴", "Çevrimdışı (internetsiz) oynanış"]
+        ]
+      }
+    };
+
+    function applyLang() {
+      const t = i18n[currentLang];
+      document.documentElement.lang = currentLang;
+      document.getElementById('nav-about').textContent = t.navAbout;
+      document.getElementById('nav-game').textContent = t.navGame;
+      document.getElementById('nav-play').textContent = t.navPlay;
+      document.getElementById('nav-dev').textContent = t.navDev;
+      document.getElementById('t-badge').textContent = t.badge;
+      document.getElementById('t-motto').textContent = t.motto;
+      document.getElementById('t-hero-desc').textContent = t.heroDesc;
+      document.getElementById('t-btn-play').textContent = t.btnPlay;
+      document.getElementById('t-btn-explore').textContent = t.btnExplore;
+      document.getElementById('t-about-title').textContent = t.aboutTitle;
+      document.getElementById('t-about-sub').textContent = t.aboutSub;
+      document.getElementById('t-c1-h').textContent = t.c1h;
+      document.getElementById('t-c1-p').textContent = t.c1p;
+      document.getElementById('t-c2-h').textContent = t.c2h;
+      document.getElementById('t-c2-p').textContent = t.c2p;
+      document.getElementById('t-c3-h').textContent = t.c3h;
+      document.getElementById('t-c3-p').textContent = t.c3p;
+      document.getElementById('t-mg-title').textContent = t.mgTitle;
+      document.getElementById('t-mg-sub').textContent = t.mgSub;
+      document.getElementById('t-score-lbl').textContent = t.scoreLbl;
+      document.getElementById('t-best-lbl').textContent = t.bestLbl;
+      if (!playing) {
+        document.getElementById('t-ov-title').textContent = t.ovTitle;
+        document.getElementById('t-ov-desc').textContent = t.ovDesc;
+        document.getElementById('t-ov-btn').textContent = t.ovBtn;
+      }
+      document.getElementById('t-game-tag').textContent = t.gameTag;
+      document.getElementById('t-game-p1').innerHTML = t.gameP1;
+      document.getElementById('t-game-p2').textContent = t.gameP2;
+      document.getElementById('t-dev-badge').textContent = t.devBadge;
+      document.getElementById('t-dev-h').textContent = t.devH;
+      document.getElementById('t-dev-p1').textContent = t.devP1;
+      document.getElementById('t-dev-p2').textContent = t.devP2;
+      document.getElementById('t-info-h').textContent = t.infoH;
+      document.getElementById('t-k1').textContent = t.k1;
+      document.getElementById('t-k2').textContent = t.k2;
+      document.getElementById('t-k3').textContent = t.k3;
+      document.getElementById('t-k4').textContent = t.k4;
+      document.getElementById('t-v4').textContent = t.v4;
+      document.getElementById('t-k5').textContent = t.k5;
+      document.getElementById('t-v5').textContent = t.v5;
+
+      const fGrid = document.getElementById('featuresGrid');
+      fGrid.innerHTML = t.features.map(f => `<div class="feat-tag"><span>${f[0]}</span>${f[1]}</div>`).join('');
+    }
+
+    function setLang(lang, btn) {
+      currentLang = lang;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyLang();
+    }
+
+    applyLang();
+  </script>
+</body>
+</html>
